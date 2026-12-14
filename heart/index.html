@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#160711">
+<meta name="description" content="给王幸怡的一颗心：圣诞快乐，一切安好。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="给王幸怡的一颗心">
+<meta property="og:description" content="点开看看，圣诞快乐，一切安好。">
+<title>给王幸怡的一颗心</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill='%23ff4d7d' d='M50 84C22 62 8 44 8 29 8 15 19 6 31 6c8 0 15 4 19 11C54 10 61 6 69 6c12 0 23 9 23 23 0 15-14 33-42 55z'/%3E%3C/svg%3E">
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;height:100%;overflow:hidden;background:#160711;color:#fff;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif}
+  body{background:radial-gradient(circle at 50% 28%,rgba(255,77,125,.28),transparent 34%),radial-gradient(circle at 18% 82%,rgba(255,190,92,.16),transparent 30%),linear-gradient(180deg,#1b0714 0%,#2b0a1d 48%,#12050d 100%)}
+  canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+  .wrap{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:calc(env(safe-area-inset-top) + 26px) 20px calc(env(safe-area-inset-bottom) + 24px);text-align:center;pointer-events:none}
+  .top{margin-top:2vh;text-shadow:0 2px 18px rgba(0,0,0,.45)}
+  .kicker{font-size:14px;letter-spacing:.34em;color:rgba(255,220,232,.82);margin:0 0 10px}
+  h1{font-family:"Songti SC","STSong","SimSun",serif;font-size:clamp(44px,13vw,86px);line-height:1.05;margin:0;font-weight:700;color:#fff;text-shadow:0 0 18px rgba(255,77,125,.75),0 0 46px rgba(255,77,125,.35)}
+  .sub{margin:12px 0 0;font-size:clamp(16px,4.4vw,22px);color:rgba(255,238,244,.92);letter-spacing:.08em}
+  .bottom{pointer-events:auto;display:flex;flex-direction:column;align-items:center;gap:12px;width:min(92vw,430px)}
+  .open-btn{appearance:none;border:0;border-radius:999px;padding:15px 30px;font-size:18px;font-weight:700;color:#fff;background:linear-gradient(135deg,#ff4d7d,#ff7a59);box-shadow:0 12px 34px rgba(255,77,125,.38),inset 0 1px 0 rgba(255,255,255,.35);cursor:pointer;min-width:190px}
+  .open-btn:active{transform:scale(.98)}
+  .hint{font-size:13px;line-height:1.55;color:rgba(255,226,236,.72);margin:0}
+  .card{position:fixed;z-index:5;left:50%;top:50%;width:min(92vw,430px);transform:translate(-50%,-46%) scale(.96);opacity:0;pointer-events:none;transition:.28s ease;background:rgba(255,248,251,.96);color:#3a1020;border-radius:26px;padding:24px 20px 20px;box-shadow:0 24px 70px rgba(0,0,0,.42);text-align:center}
+  .card.show{opacity:1;pointer-events:auto;transform:translate(-50%,-50%) scale(1)}
+  .card h2{margin:2px 0 10px;font-size:24px;line-height:1.35;color:#8f1236}
+  .card p{margin:0;font-size:16px;line-height:1.75;color:#5b2436}
+  .actions{display:flex;gap:12px;justify-content:center;align-items:center;margin-top:20px;min-height:52px}
+  button{font-family:inherit}
+  .yes,.no,.ghost{appearance:none;border:0;border-radius:999px;padding:12px 22px;font-size:16px;font-weight:700;cursor:pointer}
+  .yes{background:linear-gradient(135deg,#ff4d7d,#ff7a59);color:#fff;box-shadow:0 10px 24px rgba(255,77,125,.28);transform-origin:center;transition:transform .18s ease}
+  .no{background:#ffe3ec;color:#9b2148;transition:transform .18s ease}
+  .ghost{background:#fff;color:#9b2148;border:1px solid #ffd0de}
+  .letter{display:none;text-align:left;background:#fff;border:1px solid #ffd7e3;border-radius:18px;padding:16px;margin-top:16px}
+  .letter.show{display:block}
+  .letter p{font-size:16px;line-height:1.85;color:#4a1829}
+  .sign{text-align:right;color:#9b2148;font-weight:700}
+  .close{position:absolute;right:12px;top:10px;width:34px;height:34px;border-radius:50%;border:0;background:#ffe3ec;color:#9b2148;font-size:20px;line-height:1;cursor:pointer}
+  .toast{position:fixed;z-index:8;left:50%;bottom:calc(env(safe-area-inset-bottom) + 22px);transform:translateX(-50%) translateY(16px);opacity:0;pointer-events:none;background:rgba(20,5,12,.88);color:#fff;padding:10px 14px;border-radius:999px;font-size:14px;transition:.22s ease;white-space:nowrap}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  @media (prefers-reduced-motion:reduce){.card,.toast,.yes,.no{transition:none}}
+</style>
+</head>
+<body>
+<canvas id="stage" aria-label="粒子爱心动画"></canvas>
+<main class="wrap">
+  <section class="top">
+    <p class="kicker">FOR YOU</p>
+    <h1>王幸怡</h1>
+    <p class="sub">圣诞快乐 · 一切安好</p>
+  </section>
+  <section class="bottom">
+    <button class="open-btn" id="openBtn" type="button">点开这颗心</button>
+    <p class="hint">在微信里点开就能看。若加载慢，稍等几秒；点不开时，点右上角用浏览器打开。</p>
+  </section>
+</main>
+
+<section class="card" id="card" aria-live="polite">
+  <button class="close" id="closeBtn" type="button" aria-label="关闭">×</button>
+  <div id="askBox">
+    <h2>平安夜，陪我一起过，好吗？</h2>
+    <p>不用想太久，答案都在这颗心里。</p>
+    <div class="actions">
+      <button class="yes" id="yesBtn" type="button">好呀</button>
+      <button class="no" id="noBtn" type="button">不要</button>
+    </div>
+  </div>
+  <div class="letter" id="letter">
+    <p>王幸怡，圣诞快乐。</p>
+    <p>愿你一切安好，愿以后的每个冬天，都有我陪你慢慢走。</p>
+    <p class="sign">—— 李锦钊</p>
+    <div class="actions">
+      <button class="ghost" id="copyBtn" type="button">复制祝福</button>
+      <button class="yes" id="againBtn" type="button">再看一次</button>
+    </div>
+  </div>
+</section>
+<div class="toast" id="toast">已复制</div>
+
+<script>
+(function(){
+  "use strict";
+  var canvas=document.getElementById('stage');
+  var ctx=canvas.getContext('2d');
+  var W=0,H=0,DPR=1,particles=[],drops=[],bursts=[],start=performance.now(),burstUntil=0;
+  var chars='王幸怡李锦钊520❤';
+  var colors=['#ff4d7d','#ff7a9e','#ffb3c7','#ffd166','#fff1f5'];
+  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function rand(a,b){return a+Math.random()*(b-a)}
+  function heartPoint(t){
+    var x=16*Math.pow(Math.sin(t),3);
+    var y=13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t);
+    return {x:x,y:y};
+  }
+  function resize(){
+    DPR=Math.min(window.devicePixelRatio||1,2);
+    W=window.innerWidth; H=window.innerHeight;
+    canvas.width=Math.floor(W*DPR); canvas.height=Math.floor(H*DPR);
+    canvas.style.width=W+'px'; canvas.style.height=H+'px';
+    ctx.setTransform(DPR,0,0,DPR,0,0);
+    build();
+  }
+  function build(){
+    var count=reduced?260:Math.min(920,Math.max(420,Math.floor(W*H/1700)));
+    particles=[];
+    for(var i=0;i<count;i++){
+      var t=Math.random()*Math.PI*2;
+      var p=heartPoint(t);
+      particles.push({
+        x:rand(0,W),y:rand(0,H),tx:0,ty:0,hx:p.x,hy:p.y,
+        r:rand(1.1,2.5),c:colors[Math.floor(Math.random()*colors.length)],
+        ph:rand(0,Math.PI*2),vx:0,vy:0,jx:rand(-2.2,2.2),jy:rand(-2.2,2.2)
+      });
+    }
+    drops=[];
+    var cols=Math.max(12,Math.floor(W/24));
+    for(var j=0;j<cols;j++){
+      drops.push({x:j*24+rand(-5,5),y:rand(-H,H),s:rand(28,72),ch:chars[Math.floor(Math.random()*chars.length)],a:rand(.08,.24)});
+    }
+  }
+  function targets(now){
+    var scale=Math.min(W,H)/39*(1+0.035*Math.sin(now*0.002));
+    var cx=W/2, cy=H*0.43;
+    for(var i=0;i<particles.length;i++){
+      var p=particles[i];
+      p.tx=cx+p.hx*scale+p.jx;
+      p.ty=cy-p.hy*scale+p.jy;
+    }
+  }
+  function drawRain(dt){
+    ctx.font='16px -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif';
+    ctx.textAlign='center';
+    for(var i=0;i<drops.length;i++){
+      var d=drops[i];
+      d.y+=d.s*dt;
+      if(d.y>H+24){d.y=rand(-160,-20);d.ch=chars[Math.floor(Math.random()*chars.length)];}
+      ctx.fillStyle='rgba(255,120,165,'+d.a+')';
+      ctx.fillText(d.ch,d.x,d.y);
+    }
+  }
+  function drawParticles(now,dt){
+    targets(now);
+    var bursting=now<burstUntil;
+    for(var i=0;i<particles.length;i++){
+      var p=particles[i];
+      if(bursting){
+        p.x+=p.vx*dt*60; p.y+=p.vy*dt*60; p.vx*=0.985; p.vy=p.vy*0.985+0.012;
+      }else{
+        var ease=reduced?0.12:0.045;
+        p.x+=(p.tx-p.x)*ease+Math.sin(now*0.001+p.ph)*0.12;
+        p.y+=(p.ty-p.y)*ease+Math.cos(now*0.0012+p.ph)*0.12;
+      }
+      ctx.beginPath();
+      ctx.fillStyle=p.c;
+      ctx.globalAlpha=0.88;
+      ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+      ctx.fill();
+    }
+    ctx.globalAlpha=1;
+  }
+  function drawBursts(dt){
+    for(var i=bursts.length-1;i>=0;i--){
+      var b=bursts[i];
+      b.x+=b.vx*dt*60; b.y+=b.vy*dt*60; b.vy+=0.035; b.life-=dt;
+      if(b.life<=0){bursts.splice(i,1);continue;}
+      ctx.globalAlpha=Math.max(0,Math.min(1,b.life));
+      ctx.fillStyle=b.c;
+      ctx.beginPath(); ctx.arc(b.x,b.y,b.r,0,Math.PI*2); ctx.fill();
+    }
+    ctx.globalAlpha=1;
+  }
+  var last=performance.now();
+  function frame(now){
+    var dt=Math.min(0.05,(now-last)/1000); last=now;
+    ctx.clearRect(0,0,W,H);
+    drawRain(dt);
+    drawParticles(now,dt);
+    drawBursts(dt);
+    requestAnimationFrame(frame);
+  }
+  function burst(){
+    burstUntil=performance.now()+950;
+    for(var i=0;i<particles.length;i++){
+      var p=particles[i], a=Math.random()*Math.PI*2, s=rand(0.8,3.2);
+      p.vx=Math.cos(a)*s; p.vy=Math.sin(a)*s-0.8;
+    }
+    for(var j=0;j<90;j++){
+      var aa=Math.random()*Math.PI*2, ss=rand(1,4.4);
+      bursts.push({x:W/2,y:H*0.43,vx:Math.cos(aa)*ss,vy:Math.sin(aa)*ss-1,r:rand(1.4,3.4),c:colors[Math.floor(Math.random()*colors.length)],life:rand(.7,1.5)});
+    }
+  }
+
+  var card=document.getElementById('card');
+  var askBox=document.getElementById('askBox');
+  var letter=document.getElementById('letter');
+  var openBtn=document.getElementById('openBtn');
+  var closeBtn=document.getElementById('closeBtn');
+  var yesBtn=document.getElementById('yesBtn');
+  var noBtn=document.getElementById('noBtn');
+  var copyBtn=document.getElementById('copyBtn');
+  var againBtn=document.getElementById('againBtn');
+  var toast=document.getElementById('toast');
+  var noCount=0;
+  var noTexts=['不要','再想想','我会难过的','点错了吧','好啦，点好呀'];
+
+  function openCard(){card.classList.add('show');}
+  function closeCard(){card.classList.remove('show');}
+  function showToast(text){
+    toast.textContent=text; toast.classList.add('show');
+    setTimeout(function(){toast.classList.remove('show');},1600);
+  }
+  openBtn.addEventListener('click',openCard);
+  canvas.addEventListener('click',openCard);
+  closeBtn.addEventListener('click',closeCard);
+  noBtn.addEventListener('click',function(){
+    noCount=Math.min(noCount+1,noTexts.length-1);
+    noBtn.textContent=noTexts[noCount];
+    yesBtn.style.transform='scale('+Math.min(1.5,1+noCount*0.1)+')';
+    noBtn.style.transform='translate('+rand(-10,10)+'px,'+rand(-5,5)+'px)';
+  });
+  yesBtn.addEventListener('click',function(){
+    askBox.style.display='none';
+    letter.classList.add('show');
+    burst();
+    showToast('圣诞快乐，王幸怡');
+  });
+  againBtn.addEventListener('click',function(){
+    letter.classList.remove('show');
+    askBox.style.display='block';
+    noCount=0; noBtn.textContent='不要'; yesBtn.style.transform='scale(1)'; noBtn.style.transform='translate(0,0)';
+    burst();
+  });
+  copyBtn.addEventListener('click',function(){
+    var text='王幸怡，圣诞快乐。愿你一切安好，愿以后的每个冬天，都有我陪你慢慢走。——李锦钊';
+    function done(){showToast('已复制祝福');}
+    function fallback(){
+      var ta=document.createElement('textarea');
+      ta.value=text; ta.style.position='fixed'; ta.style.opacity='0';
+      document.body.appendChild(ta); ta.select();
+      try{document.execCommand('copy'); done();}catch(e){showToast('复制失败，长按文字复制');}
+      document.body.removeChild(ta);
+    }
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done).catch(fallback);
+    }else{fallback();}
+  });
+
+  window.addEventListener('resize',resize);
+  document.addEventListener('visibilitychange',function(){last=performance.now();});
+  resize();
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
